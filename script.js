@@ -1,13 +1,20 @@
 "use strict";
 
+class IdGenerator {
+  counter = 1;
+  nextId() {
+    return this.counter++;
+  }
+}
+
 function createStore() {
   const transactions = [];
-  const nextId = createIdGenerator();
-
+  const ids = new IdGenerator();
+  console.log(nextId);
   return {
     add(amount, category) {
       const transaction = {
-        id: nextId(),
+        id: ids.nextId(),
         amount: amount,
         category: category,
       };
@@ -48,6 +55,9 @@ function minAmount(min = "") {
   };
 }
 
+// Нужно сделать class IdGenerator со счётчиком и методом next(),
+// который возвращает очередной id, и подключить его в createStore вместо createIdGenerator.
+
 function createIdGenerator() {
   let idCounter = 1;
   return function () {
@@ -55,9 +65,10 @@ function createIdGenerator() {
   };
 }
 
-const app = {
-  store: createStore(),
-  render() {
+class App {
+  store = createStore();
+
+  render = () => {
     const list = document.querySelector("#list");
     list.innerHTML = "";
 
@@ -68,12 +79,11 @@ const app = {
     const total = document.querySelector("#total");
     const count = document.querySelector("#count");
 
-    const transactions = this.store.getAll(); // 1. взять все записи и текст фильтра
+    const transactions = this.store.getAll();
 
     const filteredTransactions = transactions
       .filter(byCategory(filterText))
       .filter(minAmount(minAmountText));
-    // 2. оставить только подходящие записи
 
     const visibleTotal = filteredTransactions.reduce(
       // 3. посчитать сумму показанных
@@ -85,9 +95,6 @@ const app = {
     filteredTransactions.forEach((t) => {
       const li = document.createElement("li");
 
-      // Кнопка «Удалить» внутри render:
-      // там стрелка () => { this.store.remove(t.id); this.render(); }.
-      // Нужно ли её менять? Откуда она берёт this?
       const deleteButton = document.createElement("button");
 
       deleteButton.textContent = "Удалить";
@@ -102,9 +109,8 @@ const app = {
 
     total.textContent = visibleTotal;
     count.textContent = visibleCount;
-  },
-
-  handleAdd() {
+  };
+  handleAdd = () => {
     const categoryInput = document.querySelector("#category");
     const amountInput = document.querySelector("#amount");
     const error = document.querySelector("#error");
@@ -127,24 +133,20 @@ const app = {
 
     categoryInput.value = "";
     amountInput.value = "";
-  },
+  };
   init() {
     const button = document.querySelector("#add-btn");
-    const boundAdd = this.handleAdd.bind(this);
-    button.addEventListener("click", boundAdd);
-    // OR button.addEventListener("click", () => this.handleAdd());
+    button.addEventListener("click", this.handleAdd);
 
     const filterInput = document.querySelector("#filter");
-    const boundRender = this.render.bind(this);
-    filterInput.addEventListener("input", boundRender);
-    // OR filterInput.addEventListener("input",  () => this.render());
+    filterInput.addEventListener("input", this.render);
 
     const minInput = document.querySelector("#min");
-    minInput.addEventListener("input", boundRender);
-  },
-};
+    minInput.addEventListener("input", this.render);
+  }
+}
 
-// временные тестовые данные, потом удалим
+const app = new App();
 app.store.add(500, "еда");
 app.store.add(1200, "транспорт");
 app.store.add(200, "игра");
@@ -152,3 +154,7 @@ app.store.add(200, "игра");
 app.render();
 
 app.init();
+
+console.log(Object.hasOwn(app, "render")); // true
+console.log(Object.hasOwn(app, "init")); // false
+console.log(Object.hasOwn(App.prototype, "init")); // true
