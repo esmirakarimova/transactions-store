@@ -1,0 +1,31 @@
+#section {
+  padding: 10px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 250px max-content;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+li button {
+  margin-left: 60px;
+}
+
+#count,
+#total {
+  font-weight: 600;
+  color: red;
+}
+p {
+  font-weight: 600;
+}
+#filters {
+  margin: 0px 0 10px 0;
+}
