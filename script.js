@@ -10,7 +10,6 @@ class IdGenerator {
 function createStore() {
   const transactions = [];
   const ids = new IdGenerator();
-  console.log(nextId);
   return {
     add(amount, category) {
       const transaction = {
