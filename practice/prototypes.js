@@ -88,29 +88,29 @@ const fn = a.describe.bind(a);
 // console.log(Object.keys(b)); // ["amount", "type"]
 // console.log(Object.getPrototypeOf(a) === base); // true
 
-////
+// ////
 
-const device = {
-  category: "Phone",
-  mark: "Samsung",
-  currency: "AZN",
-  describe() {
-    return `${this.category}: ${this.mark} - ${this.price} ${this.currency} `;
-  },
-};
+// const device = {
+//   category: "Phone",
+//   mark: "Samsung",
+//   currency: "AZN",
+//   describe() {
+//     return `${this.category}: ${this.mark} - ${this.price} ${this.currency} `;
+//   },
+// };
 
-const device1 = Object.create(device);
-device1.category = "Tablet";
+// const device1 = Object.create(device);
+// device1.category = "Tablet";
 
-console.log(device1.describe()); //  Tablet: Samsung - undefined AZN
+// console.log(device1.describe()); //  Tablet: Samsung - undefined AZN
 
-const device2 = Object.create(device1);
-device2.mark = "Apple";
-device2.price = 1000;
+// const device2 = Object.create(device1);
+// device2.mark = "Apple";
+// device2.price = 1000;
 
-console.log(device2.describe()); // Tablet: Apple - 1000 AZN
+// console.log(device2.describe()); // Tablet: Apple - 1000 AZN
 
-console.log(Object.hasOwn(device2, "describe")); // false
-console.log("describe" in device2); // true
-console.log(Object.getPrototypeOf(device2) === device1); // true
-console.log(device2.category, device.category); // "Tablet", "Phone"
+// console.log(Object.hasOwn(device2, "describe")); // false
+// console.log("describe" in device2); // true
+// console.log(Object.getPrototypeOf(device2) === device1); // true
+// console.log(device2.category, device.category); // "Tablet", "Phone"
