@@ -221,63 +221,63 @@
 
 ///// Задача 7. Найди ошибки (Debugging)
 
-class A {
-  #name;
-  get name() {
-    return this.name; // должно быть this.#name
-  }
-  set name(v) {
-    this.#name = v;
-  }
-}
+// class A {
+//   #name;
+//   get name() {
+//     return this.name; // должно быть this.#name
+//   }
+//   set name(v) {
+//     this.#name = v;
+//   }
+// }
 
-class B {
-  #age;
-  get age() {
-    this.#age; // нет return
-  }
-  set age(v) {
-    this.#age = v;
-  }
-}
+// class B {
+//   #age;
+//   get age() {
+//     this.#age; // нет return
+//   }
+//   set age(v) {
+//     this.#age = v;
+//   }
+// }
 
-class C {
-  // не знаю выглядит так что нет ошибки
-  #count = 0;
-  get count() {
-    return this.#count;
-  }
-  set count(v) {
-    this.#count += v; // Присваивание должно заменять значение, а += прибавляет.
-    this.#count = v; // праивльное решение
-  }
-}
+// class C {
+//   // не знаю выглядит так что нет ошибки
+//   #count = 0;
+//   get count() {
+//     return this.#count;
+//   }
+//   set count(v) {
+//     this.#count += v; // Присваивание должно заменять значение, а += прибавляет.
+//     this.#count = v; // праивльное решение
+//   }
+// }
 
-class D {
-  #price;
-  get price() {
-    return this.#price;
-  }
-  set(v) {
-    if (v <= 0) throw new Error("Цена должна быть больше нуля");
-    // отсутсвует запись
-  }
-}
+// class D {
+//   #price;
+//   get price() {
+//     return this.#price;
+//   }
+//   set(v) {
+//     if (v <= 0) throw new Error("Цена должна быть больше нуля");
+//     // отсутсвует запись
+//   }
+// }
 
-class E {
-  #title;
-  constructor(title) {
-    this.#title = title; // this.title через setter
-  }
+// class E {
+//   #title;
+//   constructor(title) {
+//     this.#title = title; // this.title через setter
+//   }
 
-  get title() {
-    return this.#title;
-  }
-  set title(v) {
-    if (v.trim() === "") throw new Error("Пустое название");
-    this.#title = v;
-  }
-}
+//   get title() {
+//     return this.#title;
+//   }
+//   set title(v) {
+//     if (v.trim() === "") throw new Error("Пустое название");
+//     this.#title = v;
+//   }
+// }
 
 /////////// Задача 8. Как понять что выбрать обычное поле, геттер, пара геттер + сеттер или метод, и почему.
 
@@ -377,22 +377,22 @@ class E {
 
 /// 6. Возраст, только целое число от 0 до 150.
 
-class Person {
-  #age;
-  constructor(age) {
-    this.age = age;
-  }
-  get age() {
-    return this.#age;
-  }
-  set age(value) {
-    if (!Number.isInteger(value) || value > 150 || value < 0) {
-      throw new Error("неверное значение");
-    }
-    this.#age = value;
-  }
-}
-const p = new Person(25);
-console.log(p.age); // 25
-p.age = "25"; // Error
-console.log(p.age); //Error
+// class Person {
+//   #age;
+//   constructor(age) {
+//     this.age = age;
+//   }
+//   get age() {
+//     return this.#age;
+//   }
+//   set age(value) {
+//     if (!Number.isInteger(value) || value > 150 || value < 0) {
+//       throw new Error("неверное значение");
+//     }
+//     this.#age = value;
+//   }
+// }
+// const p = new Person(25);
+// console.log(p.age); // 25
+// p.age = "25"; // Error
+// console.log(p.age); //Error
