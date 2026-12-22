@@ -1,9 +1,9 @@
 "use strict";
 
 class IdGenerator {
-  counter = 1;
+  #counter = 1;
   nextId() {
-    return this.counter++;
+    return this.#counter++;
   }
 }
 
@@ -54,16 +54,6 @@ function minAmount(min = "") {
   };
 }
 
-// Нужно сделать class IdGenerator со счётчиком и методом next(),
-// который возвращает очередной id, и подключить его в createStore вместо createIdGenerator.
-
-function createIdGenerator() {
-  let idCounter = 1;
-  return function () {
-    return idCounter++;
-  };
-}
-
 class App {
   store = createStore();
 
@@ -101,7 +91,7 @@ class App {
         this.store.remove(t.id);
         this.render();
       });
-      li.textContent = `${t.category}: ${t.amount}`;
+      li.textContent = `${t.id}. ${t.category}: ${t.amount}`;
       list.append(li);
       li.append(deleteButton);
     });
@@ -149,6 +139,8 @@ const app = new App();
 app.store.add(500, "еда");
 app.store.add(1200, "транспорт");
 app.store.add(200, "игра");
+app.store.add(1000, "ПС");
+app.store.add(600, "телефоны");
 
 app.render();
 
