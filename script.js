@@ -7,30 +7,28 @@ class IdGenerator {
   }
 }
 
-function createStore() {
-  const transactions = [];
-  const ids = new IdGenerator();
-  return {
-    add(amount, category) {
-      const transaction = {
-        id: ids.nextId(),
-        amount: amount,
-        category: category,
-      };
-      transactions.push(transaction);
-    },
+class Store {
+  #transactions = [];
+  #ids = new IdGenerator();
 
-    remove(id) {
-      const index = transactions.findIndex((t) => t.id === id);
-      if (index !== -1) transactions.splice(index, 1);
-    },
-    getAll() {
-      return transactions.map((t) => ({ ...t }));
-    },
-    getTotal() {
-      return transactions.reduce((acc, x) => acc + x.amount, 0);
-    },
-  };
+  add(amount, category) {
+    const transaction = {
+      id: this.#ids.nextId(),
+      amount: amount,
+      category: category,
+    };
+    this.#transactions.push(transaction);
+  }
+  remove(id) {
+    const index = this.#transactions.findIndex((t) => t.id === id);
+    if (index !== -1) this.#transactions.splice(index, 1);
+  }
+  getAll() {
+    return this.#transactions.map((t) => ({ ...t }));
+  }
+  getTotal() {
+    return this.#transactions.reduce((acc, x) => acc + x.amount, 0);
+  }
 }
 
 function byCategory(category = "") {
@@ -55,7 +53,7 @@ function minAmount(min = "") {
 }
 
 class App {
-  store = createStore();
+  store = new Store();
 
   render = () => {
     const list = document.querySelector("#list");
@@ -145,7 +143,3 @@ app.store.add(600, "телефоны");
 app.render();
 
 app.init();
-
-console.log(Object.hasOwn(app, "render")); // true
-console.log(Object.hasOwn(app, "init")); // false
-console.log(Object.hasOwn(App.prototype, "init")); // true
